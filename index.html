@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>DG RATOS | Artiste Musicien Béninois • Blékété & Hits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #070707;
+            --bg-card: #111111;
+            --gold: #D4AF37;
+            --gold-bright: #F0C96D;
+            --gold-dark: #B4942E;
+            --text-main: #F5F3EE;
+            --text-muted: #A9A59A;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.35);
+            --transition-lux: cubic-bezier(0.33, 1, 0.68, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== LOADER ========== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #030303;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            pointer-events: all;
+        }
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .equalizer {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 28px;
+            height: 60px;
+        }
+        .bar {
+            width: 7px;
+            height: 100%;
+            background: var(--gold);
+            border-radius: 4px;
+            animation: equalize 1.2s infinite ease-in-out alternate;
+        }
+        .bar:nth-child(1) { animation-delay: 0s; }
+        .bar:nth-child(2) { animation-delay: 0.15s; }
+        .bar:nth-child(3) { animation-delay: 0.3s; }
+        .bar:nth-child(4) { animation-delay: 0.45s; }
+        .bar:nth-child(5) { animation-delay: 0.6s; }
+        .bar:nth-child(6) { animation-delay: 0.75s; }
+        @keyframes equalize {
+            0% { height: 20%; }
+            100% { height: 100%; }
+        }
+
+        .loader-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--gold-bright);
+            text-shadow: 0 0 25px rgba(212,175,55,0.6);
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s ease forwards;
+        }
+        .loader-sub {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--text-muted);
+            margin-top: 6px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s ease forwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            transition: all 0.4s var(--transition-lux);
+        }
+        nav.scrolled {
+            background: rgba(7,7,7,0.94);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 10px 50px;
+            border-bottom: 1px solid var(--border-gold);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+        }
+        .nav-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .nav-logo:hover { color: var(--gold-bright); }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(245,243,238,0.8);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: #fff; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--gold);
+            color: #0a0a0a !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            font-size: 0.75rem !important;
+            transition: all 0.3s !important;
+            text-decoration: none;
+            letter-spacing: 0.06em !important;
+        }
+        .nav-cta:hover {
+            background: var(--gold-bright);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+        .nav-cta::after { display: none !important; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1100;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: var(--gold);
+            display: block;
+            transition: 0.35s;
+            border-radius: 2px;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px,6px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px,-6px); }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1040;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s;
+        }
+        .menu-overlay.active { opacity: 1; visibility: visible; }
+
+        /* ========== HERO ========== */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 30%, #1A1A1A 0%, #070707 80%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212,175,55,0.14) 0%, transparent 70%);
+            top: -180px;
+            right: -120px;
+            pointer-events: none;
+            animation: floatGlow 8s infinite alternate;
+        }
+        @keyframes floatGlow {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(35px,-35px) scale(1.08); }
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            max-width: 1200px;
+            width: 90%;
+            padding: 120px 20px 80px;
+        }
+        .hero-img-frame {
+            flex-shrink: 0;
+            width: 350px;
+            height: 430px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 4px solid var(--gold);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 30px rgba(212,175,55,0.3);
+            transition: transform 0.5s var(--transition-lux);
+            position: relative;
+        }
+        .hero-img-frame:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 40px rgba(212,175,55,0.5);
+        }
+        .hero-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-badge {
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            background: var(--gold);
+            color: #0a0a0a;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            border-radius: 6px;
+            letter-spacing: 0.08em;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+        .hero-pre {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            color: var(--gold-dark);
+            margin-bottom: 12px;
+            opacity: 0;
+            animation: slideLeft 0.8s 0.3s forwards;
+        }
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 16px;
+            color: #fff;
+            opacity: 0;
+            animation: slideLeft 0.8s 0.5s forwards;
+        }
+        .hero-title .highlight {
+            color: var(--gold-bright);
+            text-shadow: 0 0 20px rgba(212,175,55,0.5);
+        }
+        .hero-sub {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.04em;
+            color: rgba(245,243,238,0.8);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideLeft 0.8s 0.7s forwards;
+        }
+        .hero-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: slideLeft 0.8s 0.9s forwards;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: slideLeft 0.8s 1.1s forwards;
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: #0a0a0a;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.35s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-gold:hover {
+            background: var(--gold-bright);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--gold);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.35s;
+        }
+        .btn-outline:hover {
+            background: rgba(212,175,55,0.08);
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+            transform: translateY(-3px);
+        }
+
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(-45px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            text-align: center;
+            animation: bounceDown 2s infinite;
+        }
+        .scroll-indicator span {
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 6px;
+        }
+        .scroll-line {
+            width: 2px;
+            height: 35px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+        @keyframes bounceDown {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(14px); }
+        }
+
+        /* ========== SECTIONS COMMUNES ========== */
+        .section {
+            padding: 90px 40px;
+            position: relative;
+        }
+        .section-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--gold-dark);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2rem, 4.5vw, 2.8rem);
+            font-weight: 700;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: 0.03em;
+        }
+        .section-rule {
+            width: 70px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0 auto 55px;
+            border-radius: 2px;
+        }
+
+        /* ========== BIO ========== */
+        #biographie {
+            background: #0c0c0c;
+        }
+        .bio-flex {
+            display: flex;
+            gap: 55px;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .bio-img {
+            flex: 0 0 310px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            transition: transform 0.4s;
+        }
+        .bio-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+        .bio-text {
+            flex: 1;
+            min-width: 280px;
+        }
+        .bio-text h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: var(--gold-bright);
+            margin-bottom: 16px;
+        }
+        .bio-text p {
+            font-size: 0.95rem;
+            color: #bbb;
+            margin-bottom: 14px;
+            line-height: 1.8;
+        }
+        .bio-stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        .stat {
+            background: rgba(212,175,55,0.05);
+            border: 1px solid var(--border-gold);
+            padding: 14px 22px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-num {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        /* ========== DISCOGRAPHIE ========== */
+        #musique {
+            background: #070707;
+        }
+        .disc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .disc-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 18px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.35s var(--transition-lux);
+            position: relative;
+        }
+        .disc-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 25px rgba(212,175,55,0.2);
+        }
+        .disc-icon {
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 8px rgba(212,175,55,0.5));
+        }
+        .disc-card h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            letter-spacing: 0.04em;
+        }
+        .disc-year {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ========== GALERIE ========== */
+        #galerie {
+            background: #0c0c0c;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            border-color: var(--gold);
+            transform: scale(1.03);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 18px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.75rem;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .gallery-item:hover .gallery-caption { opacity: 1; }
+
+        /* ========== CONTACT ========== */
+        #contact {
+            background: #030303;
+            text-align: center;
+        }
+        .social-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 650px;
+            margin: 0 auto 20px;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-gold);
+            padding: 13px 26px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #ddd;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .social-link:hover {
+            background: rgba(212,175,55,0.08);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+        .social-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0a0a;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .email-link {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            color: var(--gold-bright);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .email-link:hover { color: #fff; }
+
+        footer {
+            background: #010101;
+            text-align: center;
+            padding: 25px;
+            color: #555;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            border-top: 1px solid rgba(212,175,55,0.1);
+        }
+        footer span { color: var(--gold); }
+
+        /* ========== REVEAL ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.8s ease, transform 0.8s var(--transition-lux);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.25s; }
+        .delay-3 { transition-delay: 0.4s; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 45px;
+                padding-top: 140px;
+            }
+            .hero-img-frame {
+                width: 280px;
+                height: 350px;
+            }
+            .hero-actions { justify-content: center; }
+            .bio-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .bio-img { max-width: 280px; margin: 0 auto; }
+            .bio-stats { justify-content: center; }
+            .section { padding: 70px 20px; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 14px 25px; }
+            nav.scrolled { padding: 10px 25px; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: 100vh;
+                background: rgba(7,7,7,0.98);
+                backdrop-filter: blur(30px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.8rem;
+                transition: right 0.5s;
+                z-index: 1050;
+                border-left: 1px solid var(--border-gold);
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: flex; }
+            .hero-img-frame { width: 240px; height: 300px; }
+            .hero-title { font-size: 2.2rem; }
+        }
+        @media (max-width: 480px) {
+            .hero-title { font-size: 1.9rem; }
+            .hero-sub { font-size: 1rem; }
+            .btn-gold, .btn-outline { padding: 12px 22px; font-size: 0.7rem; }
+            .hero-img-frame { width: 200px; height: 260px; }
+            .hero-badge { font-size: 0.7rem; padding: 6px 14px; left: -10px; }
+            .social-link { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="equalizer">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="loader-title">DG RATOS</div>
+        <div class="loader-sub">Blékété • Officiel</div>
+    </div>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <a href="#hero" class="nav-logo">DG RATOS</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#biographie" onclick="closeMenu()">Bio</a></li>
+            <li><a href="#musique" onclick="closeMenu()">Discographie</a></li>
+            <li><a href="#galerie" onclick="closeMenu()">Galerie</a></li>
+            <li><a href="#contact" class="nav-cta" onclick="closeMenu()">Écouter</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-container">
+            <div class="hero-img-frame reveal">
+                <img src="ra.jpeg" alt="DG Ratos" loading="eager">
+                <div class="hero-badge">⭐ HITMAKER</div>
+            </div>
+            <div class="hero-text">
+                <p class="hero-pre">Bénin • Musique urbaine</p>
+                <h1 class="hero-title">DG <span class="highlight">RATOS</span></h1>
+                <p class="hero-sub">La voix qui fait trembler les ondes</p>
+                <p class="hero-desc">
+                    Artiste béninois au flow incisif, DG Ratos enchaîne les tubes depuis 2023.
+                    Des morceaux comme <strong>Blékété</strong>, <strong>Je m'en fou</strong> ou
+                    <strong>Ehatchinado</strong> cumulent des milliers d'écoutes et imposent
+                    son style authentique, entre dédicaces locales et messages de résilience.
+                </p>
+                <div class="hero-actions">
+                    <a href="#musique" class="btn-gold">Découvrir les hits</a>
+                    <a href="https://www.youtube.com/@dgratosofficiel3881" target="_blank" class="btn-outline">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"><span>Scroller</span><div class="scroll-line"></div></div>
+    </section>
+
+    <!-- BIOGRAPHIE -->
+    <section id="biographie" class="section">
+        <p class="section-label reveal">Qui est-il ?</p>
+        <h2 class="section-title reveal">Biographie</h2>
+        <div class="section-rule reveal"></div>
+        <div class="bio-flex">
+            <div class="bio-img reveal delay-1">
+                <img src="rb.jpeg" alt="DG Ratos portrait" loading="lazy">
+            </div>
+            <div class="bio-text reveal delay-2">
+                <h3>L'ascension d'un phénomène</h3>
+                <p>
+                    <strong>DG Ratos</strong> est le nom qui résonne aujourd'hui dans le paysage
+                    musical béninois. Originaire d'un milieu où la musique est un langage de vérité,
+                    il s'est imposé avec un style percutant, mêlant rythmes traditionnels et sonorités
+                    urbaines modernes.
+                </p>
+                <p>
+                    Très actif depuis 2023, il a dévoilé une série de singles qui ont rapidement
+                    conquis le public : <em>Blékété Ezanlédo</em>, <em>Je m'en fou</em>,
+                    <em>Ehatchinado</em>, ou encore <em>Ebli Gohoungo</em>. Chaque titre
+                    raconte une histoire, un vécu, et porte un message fort — souvent un appel
+                    à l'auto-détermination et à l'ignorance des critiques.
+                </p>
+                <p>
+                    Avec des centaines de milliers de vues cumulées sur YouTube et une présence
+                    grandissante sur les réseaux, DG Ratos incarne la nouvelle vague des artistes
+                    qui font rayonner le Bénin bien au-delà de ses frontières.
+                </p>
+                <div class="bio-stats">
+                    <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Singles</span></div>
+                    <div class="stat"><span class="stat-num">2023</span><span class="stat-label">Début</span></div>
+                    <div class="stat"><span class="stat-num">500k+</span><span class="stat-label">Vues</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISCOGRAPHIE -->
+    <section id="musique" class="section">
+        <p class="section-label reveal">Discographie</p>
+        <h2 class="section-title reveal">Les Hits</h2>
+        <div class="section-rule reveal"></div>
+        <div class="disc-grid">
+            <div class="disc-card reveal"><span class="disc-icon">🎵</span><h4>Blékété</h4><div class="disc-year">2023</div></div>
+            <div class="disc-card reveal delay-1"><span class="disc-icon">🎤</span><h4>Je m'en fou</h4><div class="disc-year">2024</div></div>
+            <div class="disc-card reveal delay-2"><span class="disc-icon">🔥</span><h4>Ehatchinado</h4><div class="disc-year">2024</div></div>
+            <div class="disc-card reveal delay-3"><span class="disc-icon">🌟</span><h4>Ebli Gohoungo</h4><div class="disc-year">2025</div></div>
+            <div class="disc-card reveal"><span class="disc-icon">💥</span><h4>Agbotchaka</h4><div class="disc-year">2025</div></div>
+            <div class="disc-card reveal delay-1"><span class="disc-icon">🎶</span><h4>Adjidéka</h4><div class="disc-year">2026</div></div>
+            <div class="disc-card reveal delay-2"><span class="disc-icon">🏆</span><h4>Kétolékou</h4><div class="disc-year">2026</div></div>
+            <div class="disc-card reveal delay-3"><span class="disc-icon">🚀</span><h4>Sans ennemis pas d'évolution</h4><div class="disc-year">2026</div></div>
+        </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section id="galerie" class="section">
+        <p class="section-label reveal">Images</p>
+        <h2 class="section-title reveal">Galerie</h2>
+        <div class="section-rule reveal"></div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal"><img src="ra.jpeg" alt="DG Ratos" loading="lazy"><div class="gallery-caption">Studio session</div></div>
+            <div class="gallery-item reveal delay-1"><img src="rb.jpeg" alt="DG Ratos live" loading="lazy"><div class="gallery-caption">Sur scène</div></div>
+            <div class="gallery-item reveal delay-2"><img src="rc.jpeg" alt="DG Ratos portrait" loading="lazy"><div class="gallery-caption">Portrait urbain</div></div>
+            <div class="gallery-item reveal delay-3"><img src="rd.jpeg" alt="DG Ratos clip" loading="lazy"><div class="gallery-caption">Tournage clip</div></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+        <p class="section-label reveal">Connexion</p>
+        <h2 class="section-title reveal">Suivez DG Ratos</h2>
+        <div class="section-rule reveal"></div>
+        <div class="social-links reveal delay-1">
+            <a href="https://www.youtube.com/@dgratosofficiel3881" target="_blank" class="social-link"><span class="social-icon">▶</span> YouTube Officiel</a>
+            <a href="https://www.facebook.com/" target="_blank" class="social-link"><span class="social-icon">f</span> Facebook</a>
+        </div>
+        <a href="mailto:contact@dgratos.bj" class="email-link reveal delay-2">contact@dgratos.bj</a>
+    </section>
+
+    <footer>
+        <p>© 2026 <span>DG RATOS</span> — Tous droits réservés. Bénin.</p>
+    </footer>
+
+    <script>
+        (function() {
+            const loader = document.getElementById('loader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 2100);
+            });
+            if (document.readyState === 'complete') {
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 1800);
+            }
+            document.body.style.overflow = 'hidden';
+
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 40);
+            });
+
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const overlay = document.getElementById('menuOverlay');
+            const openMenu = () => {
+                navLinks.classList.add('active');
+                hamburger.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+            const closeMenu = () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.contains('active') ? closeMenu() : openMenu();
+            });
+            overlay.addEventListener('click', closeMenu);
+            window.closeMenu = closeMenu;
+
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -45px 0px' });
+            reveals.forEach(el => observer.observe(el));
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        const offset = navbar.offsetHeight + 20;
+                        window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - offset, behavior: 'smooth' });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
